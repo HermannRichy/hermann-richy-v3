@@ -70,24 +70,6 @@ export default function ProcessSection() {
     const sectionRef = useRef<HTMLElement>(null);
     const labelRef = useRef<HTMLParagraphElement>(null);
 
-    useGSAP(
-        () => {
-            // Animation identique à celle de ServicesSection : cascade au scroll
-            gsap.to(".reveal-item", {
-                opacity: 1,
-                y: 0,
-                duration: 0.8,
-                stagger: 0.5,
-                ease: "power2.out",
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: "top 85%",
-                },
-            });
-        },
-        { scope: sectionRef },
-    );
-
     useGSAP(() => {
         if (!labelRef.current) return;
         gsap.to(labelRef.current, {
@@ -142,14 +124,14 @@ export default function ProcessSection() {
 
             <div className="max-w-310 mx-auto">
                 {/* En-tête avec les états initiaux Tailwind */}
-                <div className="reveal-item mb-12 opacity-0 translate-y-8">
+                <div className="mb-12">
                     <p
                         ref={labelRef}
                         className="font-mono text-2xs tracking-[0.14em] uppercase text-brand"
                     >
                         09 - プロセス
                     </p>
-                    <h2 className="font-display text-[clamp(2.5rem,7vw,4.5rem)] uppercase leading-[0.9] mt-4 mb-0">
+                    <h2 data-reveal-title className="font-display text-[clamp(2.5rem,7vw,4.5rem)] uppercase leading-[0.9] mt-4 mb-0">
                         Ma méthode
                     </h2>
                 </div>
@@ -159,7 +141,7 @@ export default function ProcessSection() {
                     {steps.map(({ icon: StepIcon, num, title, desc }) => (
                         <div
                             key={num}
-                            className="reveal-item bg-white border-brutal rounded-[22px] p-8 shadow-brutal opacity-0 translate-y-8 flex flex-col"
+                            data-reveal className="bg-white border-brutal rounded-[22px] p-8 shadow-brutal flex flex-col"
                         >
                             {/* Header de la carte avec l'icône et son numéro de step */}
                             <div className="flex justify-between items-center mb-5">

@@ -15,6 +15,8 @@ const StarPath =
 
 const ROTATE_WORDS = [
     "pixel perfect",
+    "web & mobile",
+    "animées avec GSAP",
     "dopées à l'IA",
     "qui se démarquent",
     "qui tiennent la route",
@@ -153,8 +155,8 @@ export default function HeroSection() {
                         >
                             pixel perfect
                         </span>{" "}
-                        <br className="hidden sm:block" /> des backends
-                        multi-stack et l&apos;IA au cœur de chaque projet.
+                        <br className="hidden sm:block" /> des apps
+                        React Native / Expo, et l&apos;IA au cœur de chaque projet.
                     </p>
 
                     <div data-hero-fade className="flex flex-wrap gap-3.5 mt-9">

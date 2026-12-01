@@ -11,10 +11,9 @@ import type { TablerIcon } from "@tabler/icons-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 
-gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin);
+gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
 
 const KATAKANA =
     "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン";
@@ -34,52 +33,7 @@ export default function AboutSection() {
 
     useGSAP(
         () => {
-            // 1. Révélation du titre (Mot par mot)
-            const titleSplit = new SplitText("[data-split-title]", {
-                type: "words",
-                autoSplit: true, // Gère le responsive nativement
-            });
-
-            gsap.fromTo(
-                titleSplit.words,
-                { yPercent: 100, autoAlpha: 0 },
-                {
-                    yPercent: 0,
-                    autoAlpha: 1,
-                    duration: 0.8,
-                    ease: "power4.out",
-                    stagger: 0.2,
-                    scrollTrigger: {
-                        trigger: "[data-split-title]",
-                        start: "top 85%",
-                    },
-                },
-            );
-
-            // 2. Révélation des paragraphes (Ligne par ligne)
-            const textSplit = new SplitText("[data-split-text]", {
-                type: "lines",
-                autoSplit: true,
-            });
-
-            // Standard moderne : on anime via un fromTo pour écraser tout comportement React latent
-            gsap.fromTo(
-                textSplit.lines,
-                { autoAlpha: 0, y: 20 },
-                {
-                    autoAlpha: 1,
-                    y: 0,
-                    duration: 0.8,
-                    ease: "power3.out",
-                    stagger: 0.06,
-                    scrollTrigger: {
-                        trigger: "[data-split-text]",
-                        start: "top 80%",
-                    },
-                },
-            );
-
-            // 3. Effet ScrambleText sur le label
+            // Effet ScrambleText sur le label
             gsap.to("[data-scramble]", {
                 duration: 1.5,
                 scrambleText: {
@@ -95,7 +49,7 @@ export default function AboutSection() {
                 },
             });
 
-            // 4. Barres de compétences
+            // Barre front / back
             gsap.utils
                 .toArray<HTMLElement>("[data-split]", sectionRef.current)
                 .forEach((el) => {
@@ -106,21 +60,6 @@ export default function AboutSection() {
                         scrollTrigger: { trigger: el, start: "top 90%" },
                     });
                 });
-
-            // 5. Cartes d'infos (Révélation en cascade)
-            gsap.set("[data-card-reveal]", { autoAlpha: 0, y: 20 });
-            ScrollTrigger.batch("[data-card-reveal]", {
-                start: "top 88%",
-                once: true,
-                onEnter: (batch) =>
-                    gsap.to(batch, {
-                        autoAlpha: 1,
-                        y: 0,
-                        duration: 0.6,
-                        ease: "power2.out",
-                        stagger: 0.08,
-                    }),
-            });
 
             // Parallaxe Étoile
             gsap.utils
@@ -188,7 +127,7 @@ export default function AboutSection() {
                         02 - 自己紹介
                     </p>
                     <h2
-                        data-split-title
+                        data-reveal-title
                         className="font-display text-[clamp(3rem,8vw,5rem)] uppercase leading-[0.88] mt-4 mb-0 overflow-hidden"
                     >
                         Derriere
@@ -209,9 +148,8 @@ export default function AboutSection() {
 
                 {/* ── Right ── */}
                 <div>
-                    {/* RETRAIT DE LA CLASSE 'invisible' : GSAP gère l'opacité de départ de manière propre */}
                     <p
-                        data-split-text
+                        data-reveal
                         className="text-xl sm:text-2xl lg:text-[26px] leading-[1.45] text-dark font-medium mt-0 mb-6"
                     >
                         Je suis Hermann Richy, développeur fullstack à
@@ -223,7 +161,7 @@ export default function AboutSection() {
                         démarque, chaque backend tient la charge.
                     </p>
                     <p
-                        data-split-text
+                        data-reveal
                         className="text-base sm:text-lg leading-[1.6] text-muted mb-8 max-w-150"
                     >
                         Lead dev chez Digital Innovation depuis
@@ -259,7 +197,7 @@ export default function AboutSection() {
                         {cards.map(({ icon: CardIcon, label }) => (
                             <div
                                 key={label}
-                                data-card-reveal
+                                data-reveal
                                 className="flex items-center gap-3 bg-white border-2 border-dark rounded-[14px] px-4 sm:px-4.5 py-4"
                             >
                                 <CardIcon

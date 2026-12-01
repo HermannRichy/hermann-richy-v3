@@ -65,7 +65,7 @@ export default function StorySection() {
                 scrollTrigger: {
                     trigger: sectionStoryRef.current,
                     start: "top top",
-                    end: `+=${storyLines.length * 125}%`,
+                    end: `+=${storyLines.length * 80}%`,
                     scrub: 1,
                     pin: true,
                     anticipatePin: 1,

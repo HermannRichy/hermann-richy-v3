@@ -27,20 +27,7 @@ export default function NumbersSection() {
 
     useGSAP(
         () => {
-            // 1. Animation d'apparition des blocs de statistiques en cascade
-            gsap.to(".reveal-stat", {
-                opacity: 1,
-                y: 0,
-                duration: 0.8,
-                stagger: 0.1,
-                ease: "power2.out",
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: "top 85%",
-                },
-            });
-
-            // 2. Compteur incrémentiel natif avec GSAP (Remplace le requestAnimationFrame manuel)
+            // Compteur incrémentiel natif avec GSAP (Remplace le requestAnimationFrame manuel)
             gsap.utils.toArray<HTMLElement>(".count-number").forEach((el) => {
                 const targetValue = parseInt(
                     el.getAttribute("data-target") || "0",
@@ -137,7 +124,7 @@ export default function NumbersSection() {
                 {stats.map(({ count, suffix, label }) => (
                     <div
                         key={label}
-                        className="reveal-stat opacity-0 translate-y-8"
+                        data-reveal
                     >
                         <div className="font-display text-[clamp(3.5rem,10vw,6rem)] leading-[0.85] text-lime">
                             {/* Le chiffre de départ est à 0 pour l'animation, la cible est stockée dans data-target */}

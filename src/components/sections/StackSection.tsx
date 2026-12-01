@@ -30,6 +30,9 @@ import {
     IconBrandWordpress,
     IconLock,
     IconCreditCard,
+    IconDeviceMobile,
+    IconRocket,
+    IconBell,
 } from "@tabler/icons-react";
 import type { TablerIcon } from "@tabler/icons-react";
 import gsap from "gsap";
@@ -136,6 +139,24 @@ const categories: Category[] = [
         ],
     },
     {
+        id: "mobile",
+        label: "Mobile",
+        dotClass: "bg-white",
+        pillClass: "bg-white/10 border-white/25 text-white",
+        iconClass: "text-white",
+        tabActiveClass: "bg-white text-dark border-white",
+        skills: [
+            { icon: IconBrandReact, label: "React Native" },
+            { icon: IconDeviceMobile, label: "Expo / Expo Router" },
+            { icon: IconRocket, label: "EAS Build & Update" },
+            { icon: IconBrandTailwind, label: "NativeWind" },
+            { icon: IconBolt, label: "Reanimated" },
+            { icon: IconDeviceMobile, label: "PWA installables" },
+            { icon: IconBell, label: "Notifications push" },
+            { icon: IconLock, label: "Clerk / Social login" },
+        ],
+    },
+    {
         id: "backend",
         label: "Backend",
         dotClass: "bg-lime",
@@ -151,7 +172,7 @@ const categories: Category[] = [
             { icon: IconDatabase, label: "MySQL" },
             { icon: IconLock, label: "Better Auth / OAuth" },
             { icon: IconBrandWordpress, label: "WordPress / WooCommerce" },
-            { icon: IconCreditCard, label: "FeexPay / GeniusPay" },
+            { icon: IconCreditCard, label: "FeexPay / GeniusPay / Stripe" },
             { icon: IconBrandDocker, label: "Docker / CI-CD" },
             { icon: IconDatabase, label: "Redis" },
             { icon: IconBrandMongodb, label: "MongoDB" },
@@ -194,18 +215,6 @@ export default function StackSection() {
 
     useGSAP(
         () => {
-            gsap.to(".reveal-group", {
-                opacity: 1,
-                y: 0,
-                duration: 0.8,
-                stagger: 0.15,
-                ease: "power2.out",
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: "top 85%",
-                },
-            });
-
             // Chute initiale avec gravité simulée
             ScrollTrigger.create({
                 trigger: sectionRef.current,
@@ -274,20 +283,20 @@ export default function StackSection() {
 
             <div className="max-w-310 mx-auto">
                 {/* En-tête */}
-                <div className="reveal-group mb-10 opacity-0 translate-y-8">
+                <div className="mb-10">
                     <p
                         ref={labelRef}
                         className="font-mono text-2xs tracking-[0.14em] uppercase text-lime"
                     >
                         05 - 技術スタック
                     </p>
-                    <h2 className="font-display text-[clamp(2.5rem,7vw,4.5rem)] uppercase leading-[0.9] mt-4 mb-0">
+                    <h2 data-reveal-title className="font-display text-[clamp(2.5rem,7vw,4.5rem)] uppercase leading-[0.9] mt-4 mb-0">
                         Mes outils
                     </h2>
                 </div>
 
                 {/* Tabs */}
-                <div className="reveal-group flex flex-wrap gap-3 mb-10 opacity-0 translate-y-8">
+                <div data-reveal className="flex flex-wrap gap-3 mb-10">
                     {categories.map((c, i) => (
                         <button
                             key={c.id}

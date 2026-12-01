@@ -111,19 +111,6 @@ export default function ContactSection() {
 
     useGSAP(
         () => {
-            // Animation d'apparition simple en cascade au scroll
-            gsap.to(".reveal-item", {
-                opacity: 1,
-                y: 0,
-                duration: 0.8,
-                stagger: 0.1,
-                ease: "power2.out",
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: "top 85%",
-                },
-            });
-
             // Parallaxe fluide sur le SVG d'étoile en arrière-plan
             if (starRef.current) {
                 gsap.to(starRef.current, {
@@ -188,7 +175,7 @@ export default function ContactSection() {
             </div>
 
             <div className="max-w-310 mx-auto relative z-2">
-                <div className="reveal-item opacity-0 translate-y-8">
+                <div>
                     <p
                         ref={labelRef}
                         className="font-mono text-2xs tracking-[0.14em] uppercase text-lime"
@@ -199,17 +186,17 @@ export default function ContactSection() {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-start mt-5">
                         {/* ── Gauche ── */}
                         <div>
-                            <h2 className="font-display text-[clamp(3rem,10vw,8rem)] uppercase leading-[0.84] mt-0 mb-0">
+                            <h2 data-reveal-title className="font-display text-[clamp(3rem,10vw,8rem)] uppercase leading-[0.84] mt-0 mb-0">
                                 Travaillons
                                 <br />
                                 <span className="text-lime">ensemble</span>
                             </h2>
-                            <p className="text-lg sm:text-xl leading-normal text-white/80 max-w-140 mt-8 mb-10">
+                            <p data-reveal className="text-lg sm:text-xl leading-normal text-white/80 max-w-140 mt-8 mb-10">
                                 Un projet web ambitieux, du front au back ? Je
                                 suis dispo pour lui donner vie, pixel perfect.
                             </p>
 
-                            <div className="flex flex-wrap gap-3 items-center">
+                            <div data-reveal className="flex flex-wrap gap-3 items-center">
                                 <a
                                     href="mailto:hermannrichy15@gmail.com"
                                     className="flex items-center gap-2 font-sans font-bold text-sm text-dark bg-lime no-underline border-[2.5px] border-lime rounded-full px-5 py-3 transition-transform duration-300 hover:scale-[1.02]"
@@ -247,6 +234,7 @@ export default function ContactSection() {
 
                         {/* ── Droite - Formulaire ── */}
                         <form
+                            data-reveal="scale"
                             onSubmit={handleSubmit}
                             onInput={() => {
                                 if (!startedAt.current) startedAt.current = Date.now();

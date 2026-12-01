@@ -60,7 +60,7 @@ const milestones: Milestone[] = [
         title: "Lead Dev - Digital Innovation",
         company: "Digital Innovation",
         role: "Lead Dev Front-end",
-        desc: "Développement des projets clients : plateformes SaaS, e-commerce, sites vitrines et thèmes WordPress sur mesure, paiements Mobile Money (FeexPay, GeniusPay), SEO et indexation Google.",
+        desc: "Développement des projets clients : plateformes SaaS, e-commerce, sites vitrines et thèmes WordPress sur mesure, applications mobiles React Native / Expo, paiements (FeexPay, GeniusPay, Stripe), SEO et indexation Google.",
     },
     {
         year: "Mai 2024 - 2026",
@@ -87,7 +87,7 @@ export default function TimelineSection() {
                 scrollTrigger: {
                     trigger: sectionTimelineRef.current,
                     start: "top top",
-                    end: `+=${totalMilestones * 100}%`,
+                    end: `+=${totalMilestones * 65}%`,
                     pin: true,
                     scrub: 1,
                     onUpdate: (self) => {

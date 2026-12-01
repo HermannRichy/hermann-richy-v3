@@ -33,7 +33,7 @@ const notoSansJP = localFont({
     display: "swap",
 });
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://hermannrichy.site";
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://hermann-portfolio.vercel.app";
 
 export const metadata: Metadata = {
     metadataBase: new URL(APP_URL),
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
         template: "%s - Hermann Richy",
     },
     description:
-        "Développeur fullstack à dominante front-end, lead dev chez Digital Innovation (Cotonou, Bénin). Next.js, React, Node.js, PostgreSQL, paiements Mobile Money, SEO et développement agentique avec l'IA.",
+        "Développeur fullstack à dominante front-end, lead dev chez Digital Innovation (Cotonou, Bénin). Next.js, React, React Native / Expo, GSAP, Node.js, PostgreSQL, paiements (FeexPay, GeniusPay, Stripe), SEO et développement agentique avec l'IA.",
     keywords: [
         "développeur fullstack",
         "frontend",
@@ -53,6 +53,9 @@ export const metadata: Metadata = {
         "TypeScript",
         "Node.js",
         "PostgreSQL",
+        "React Native",
+        "Expo",
+        "UI/UX",
         "WordPress sur mesure",
         "SEO",
         "intégration LLM",

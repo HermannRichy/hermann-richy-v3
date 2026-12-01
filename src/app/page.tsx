@@ -1,4 +1,5 @@
 import Nav from "@/components/Nav";
+import Motion from "@/components/motion/Motion";
 import HeroSection from "@/components/sections/HeroSection";
 import StorySection from "@/components/sections/StorySection";
 import AboutSection from "@/components/sections/AboutSection";
@@ -32,10 +33,10 @@ const jsonLd = {
             alternateName: "Hermann Ulrich Hounnouvi",
             url: SITE_URL,
             image: `${SITE_URL}/opengraph-image`,
-            jobTitle: "Développeur Fullstack & Frontend",
+            jobTitle: "Développeur Full Stack, Lead Dev Front-end",
             worksFor: { "@type": "Organization", name: "Digital Innovation", url: "https://digitalinnovation.bj" },
             address: { "@type": "PostalAddress", addressLocality: "Cotonou", addressCountry: "BJ" },
-            knowsAbout: ["Next.js", "React", "TypeScript", "GSAP", "Node.js", "Go", "Python", "IA agentique"],
+            knowsAbout: ["Next.js", "React", "React Native", "Expo", "TypeScript", "GSAP", "Node.js", "PostgreSQL", "UI/UX", "SEO", "IA agentique"],
             sameAs: ["https://github.com/HermannRichy"],
         },
         { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: "Hermann Richy", inLanguage: "fr", publisher: { "@id": `${SITE_URL}/#person` } },
@@ -45,21 +46,25 @@ const jsonLd = {
 export default async function Portfolio() {
     const projects = await getProjects();
     return (
-        <main className="bg-cream text-dark font-sans antialiased w-full relative">
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+        <>
             <Nav />
-            <HeroSection />
-            <StorySection />
-            <AboutSection />
-            <TimelineSection />
-            <ProjectsSection projects={projects} />
-            <StackSection />
-            <ServicesSection />
-            <NumbersSection />
-            <TestimonialsSection />
-            <ProcessSection />
-            <ContactSection />
-            <FooterSection />
-        </main>
+            <Motion>
+                <main className="bg-cream text-dark font-sans antialiased w-full relative">
+                    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+                    <HeroSection />
+                    <StorySection />
+                    <AboutSection />
+                    <TimelineSection />
+                    <ProjectsSection projects={projects} />
+                    <StackSection />
+                    <ServicesSection />
+                    <NumbersSection />
+                    <TestimonialsSection />
+                    <ProcessSection />
+                    <ContactSection />
+                    <FooterSection />
+                </main>
+            </Motion>
+        </>
     );
 }

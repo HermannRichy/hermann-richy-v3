@@ -121,7 +121,7 @@ export default function TestimonialsSection() {
                 <p ref={labelRef} className="font-mono text-2xs tracking-[0.14em] uppercase text-brand">
                     08 - 証言
                 </p>
-                <h2 className="font-display text-[clamp(2.5rem,7vw,4.5rem)] uppercase leading-[0.9] mt-4 mb-0">
+                <h2 data-reveal-title className="font-display text-[clamp(2.5rem,7vw,4.5rem)] uppercase leading-[0.9] mt-4 mb-0">
                     Ils en parlent
                 </h2>
             </div>
