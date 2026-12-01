@@ -43,7 +43,7 @@ export const metadata: Metadata = {
         template: "%s - Hermann Richy",
     },
     description:
-        "Développeur fullstack basé à Cotonou, Bénin. Interfaces React/Next.js pixel perfect, animations GSAP, backends Node.js/Go/Python et IA agentique au cœur de chaque projet.",
+        "Développeur fullstack à dominante front-end, lead dev chez Digital Innovation (Cotonou, Bénin). Next.js, React, Node.js, PostgreSQL, paiements Mobile Money, SEO et développement agentique avec l'IA.",
     keywords: [
         "développeur fullstack",
         "frontend",
@@ -52,6 +52,11 @@ export const metadata: Metadata = {
         "GSAP",
         "TypeScript",
         "Node.js",
+        "PostgreSQL",
+        "WordPress sur mesure",
+        "SEO",
+        "intégration LLM",
+        "lead dev",
         "Cotonou",
         "Bénin",
         "Hermann Richy",
@@ -74,7 +79,7 @@ export const metadata: Metadata = {
         siteName: "Hermann Richy",
         title: "Hermann Richy - Développeur Fullstack & Frontend Master",
         description:
-            "Interfaces React/Next.js pixel perfect, animations GSAP, backends multi-stack et IA agentique. Basé à Cotonou, Bénin.",
+            "Lead dev front-end chez Digital Innovation : interfaces React/Next.js pixel perfect, backends Node.js/PostgreSQL, SEO et IA agentique. Basé à Cotonou, Bénin.",
     },
 
     twitter: {

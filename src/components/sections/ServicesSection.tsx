@@ -7,6 +7,7 @@ import {
     IconBolt,
     IconGauge,
     IconBrain,
+    IconBrandWordpress,
 } from "@tabler/icons-react";
 import type { TablerIcon } from "@tabler/icons-react";
 import gsap from "gsap";
@@ -33,8 +34,8 @@ const services: {
     },
     {
         icon: IconServerBolt,
-        title: "Backend & API",
-        desc: "API REST / GraphQL, base de données et logique métier solides avec Node.js.",
+        title: "Backend, API & Auth",
+        desc: "API REST, bases PostgreSQL / MySQL, authentification sécurisée (OAuth, 2FA) et paiements Mobile Money (FeexPay, GeniusPay).",
         iconBg: "bg-purple",
     },
     {
@@ -45,15 +46,21 @@ const services: {
     },
     {
         icon: IconGauge,
-        title: "Performance & SEO",
-        desc: "Des sites taillés pour le 100/100 Lighthouse : rapides, accessibles, bien référencés.",
+        title: "SEO & Indexation",
+        desc: "SEO technique, données structurées, sitemap et indexation Google via Search Console, pour des sites rapides et bien référencés.",
         iconBg: "bg-purple",
     },
     {
         icon: IconBrain,
-        title: "IA & Automatisation",
-        desc: "Intégration LLM (OpenAI, Gemini), agents IA, scraping + réécriture SEO, pipelines de traitement automatisé pour le web.",
+        title: "IA & Dev agentique",
+        desc: "Intégration de LLM (OpenAI, Gemini, Claude) dans les produits, agents IA, et développement agentique au quotidien avec Claude Code et Cursor.",
         iconBg: "bg-dark",
+    },
+    {
+        icon: IconBrandWordpress,
+        title: "WordPress sur mesure",
+        desc: "Du front-end maquetté au thème WordPress / WooCommerce sur mesure, sans page builder ni plugins superflus.",
+        iconBg: "bg-brand",
     },
 ];
 

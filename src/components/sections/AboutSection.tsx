@@ -26,7 +26,7 @@ const cards: { icon: TablerIcon; label: string }[] = [
     { icon: IconMapPin, label: "Cotonou, Bénin" },
     { icon: IconStack2, label: "Fullstack & IA" },
     { icon: IconSchool, label: "4 ans formateur" },
-    { icon: IconBriefcase, label: "CEO & Lead Dev" },
+    { icon: IconBriefcase, label: "Lead Dev Front-end" },
 ];
 
 export default function AboutSection() {
@@ -214,22 +214,23 @@ export default function AboutSection() {
                         data-split-text
                         className="text-xl sm:text-2xl lg:text-[26px] leading-[1.45] text-dark font-medium mt-0 mb-6"
                     >
-                        Je suis Hermann Richy, développeur fullstack basé à
-                        Cotonou. 5 ans à traverser le web, de
-                        l&apos;HTML/CSS au fullstack JS/TS, avec Go, Python
-                        et Laravel côté serveur, et l&apos;IA agentique au
-                        cœur des projets. Chaque interface se démarque,
-                        chaque backend tient la charge.
+                        Je suis Hermann Richy, développeur fullstack à
+                        dominante front-end, basé à Cotonou. Depuis 2020,
+                        je construis pour le web, de l&apos;HTML/CSS au
+                        fullstack JS/TS (Next.js, React, Node.js,
+                        PostgreSQL, MySQL), avec l&apos;IA agentique au
+                        cœur de ma façon de développer. Chaque interface se
+                        démarque, chaque backend tient la charge.
                     </p>
                     <p
                         data-split-text
                         className="text-base sm:text-lg leading-[1.6] text-muted mb-8 max-w-150"
                     >
-                        Pendant 4 ans, j&apos;ai formé des développeurs aux
-                        centres FuturCraft Institut (Godomey) et Cefora
-                        Formation (Agla). Depuis janvier&nbsp;2024, je dirige
-                        Digital Innovation en tant que CEO. Depuis
-                        mai&nbsp;2024, Responsable Web chez Programme FUTUR.
+                        Lead dev chez Digital Innovation depuis
+                        janvier&nbsp;2024 et Responsable Web du Programme
+                        FUTUR depuis mai&nbsp;2024. Pendant 4 ans, j&apos;ai
+                        aussi formé des développeurs à FuturCraft Institut
+                        (Godomey) et Cefora Formation (Agla).
                         50&nbsp;projets développés, chacun pixel perfect.
                     </p>
 

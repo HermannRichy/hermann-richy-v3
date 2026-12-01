@@ -21,6 +21,20 @@ interface Milestone {
 
 const milestones: Milestone[] = [
     {
+        year: "2020 - 2021",
+        title: "Formation développeur web",
+        company: "TCI Bénin",
+        role: "Apprenant",
+        desc: "Premiers pas dans le code : HTML, CSS, JavaScript et les fondamentaux du développement web.",
+    },
+    {
+        year: "2021 - 2022",
+        title: "Formation développeur web",
+        company: "Cefora Formation",
+        role: "Apprenant",
+        desc: "Approfondissement : PHP, MySQL, bases de données et premiers projets complets.",
+    },
+    {
         year: "2022",
         title: "PHP & Bootstrap",
         company: "Freelance",
@@ -38,22 +52,22 @@ const milestones: Milestone[] = [
         year: "2024 - 2026",
         title: "Next.js & Node.js / Express",
         company: "FuturCraft Institut - Godomey",
-        role: "Dev Fullsatck NextJS",
+        role: "Dev Fullstack Next.js & Formateur",
         desc: "Stack fullstack professionnelle. Lead dev sur projets clients complexes, premières intégrations IA.",
     },
     {
         year: "Jan 2024 - 2026",
-        title: "CEO - Digital Innovation",
+        title: "Lead Dev - Digital Innovation",
         company: "Digital Innovation",
-        role: "CEO & Lead Dev",
-        desc: "Fondation et direction de l'agence web. Projets de site vitrine clients.",
+        role: "Lead Dev Front-end",
+        desc: "Développement des projets clients : plateformes SaaS, e-commerce, sites vitrines et thèmes WordPress sur mesure, paiements Mobile Money (FeexPay, GeniusPay), SEO et indexation Google.",
     },
     {
         year: "Mai 2024 - 2026",
         title: "Responsable Web",
         company: "Programme FUTUR",
         role: "Lead Dev",
-        desc: "Direction technique des projets web. Développements des projets web partenanires, plateforme et site web du programme.",
+        desc: "Direction technique des projets web du programme. Lead dev back-end de la plateforme de pilotage nationale, au sein d'une équipe de 8 développeurs.",
     },
 ];
 

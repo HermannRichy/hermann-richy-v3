@@ -13,7 +13,8 @@
     "db:studio": "prisma studio",
     "admin:link": "tsx prisma/admin-link.ts",
     "admin:reset": "tsx prisma/admin-link.ts --reset",
-    "blog:import": "tsx prisma/blog-import.ts"
+    "blog:import": "tsx prisma/blog-import.ts",
+    "projects:sync": "tsx prisma/projects-sync.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

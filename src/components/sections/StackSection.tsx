@@ -27,6 +27,9 @@ import {
     IconBrandRedux,
     IconBrandNextjs,
     IconPackage,
+    IconBrandWordpress,
+    IconLock,
+    IconCreditCard,
 } from "@tabler/icons-react";
 import type { TablerIcon } from "@tabler/icons-react";
 import gsap from "gsap";
@@ -145,6 +148,10 @@ const categories: Category[] = [
             { icon: IconBrandPython, label: "Python" },
             { icon: IconBrandPhp, label: "Laravel / PHP" },
             { icon: IconDatabase, label: "PostgreSQL" },
+            { icon: IconDatabase, label: "MySQL" },
+            { icon: IconLock, label: "Better Auth / OAuth" },
+            { icon: IconBrandWordpress, label: "WordPress / WooCommerce" },
+            { icon: IconCreditCard, label: "FeexPay / GeniusPay" },
             { icon: IconBrandDocker, label: "Docker / CI-CD" },
             { icon: IconDatabase, label: "Redis" },
             { icon: IconBrandMongodb, label: "MongoDB" },
@@ -169,11 +176,11 @@ const categories: Category[] = [
             { icon: IconCode, label: "Hugging Face" },
             { icon: IconTerminal2, label: "Puppeteer / Scraping" },
             { icon: IconApi, label: "DeepL API" },
-            { icon: IconRobot, label: "Cursor / Antigravity" },
+            { icon: IconRobot, label: "Claude Code / Cursor" },
             { icon: IconCode, label: "Pipelines Python" },
             { icon: IconServer, label: "Make / Zapier" },
             { icon: IconCode, label: "BeautifulSoup" },
-            { icon: IconCpu, label: "Agents autonomes" },
+            { icon: IconCpu, label: "Dev agentique" },
         ],
     },
 ];

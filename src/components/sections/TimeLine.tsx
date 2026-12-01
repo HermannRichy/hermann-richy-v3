@@ -39,10 +39,10 @@ const milestones: Milestone[] = [
     },
     {
         year: "Jan 2024",
-        title: "CEO - Digital Innovation",
+        title: "Lead Dev - Digital Innovation",
         company: "Digital Innovation",
-        role: "CEO",
-        desc: "Fondation et direction de la startup tech. Pilotage des équipes et des projets.",
+        role: "Lead Dev Front-end",
+        desc: "Développement des projets clients, du front-end au back-end.",
     },
     {
         year: "Mai 2024",
