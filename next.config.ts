@@ -2,18 +2,16 @@ import type { NextConfig } from "next";
 
 // GSAP uses new Function() internally when registering plugins (ScrollTrigger, SplitText, etc.)
 // unsafe-eval is required. unsafe-inline is required for Next.js inline scripts.
-const CLOUDINARY_IMG = "https://res.cloudinary.com";
 const YOUTUBE = "https://www.youtube-nocookie.com https://www.youtube.com";
 
 const cspHeader = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-eval' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
-  // Images des articles : Cloudinary et adresses https collées dans l'éditeur
-  `img-src 'self' data: blob: ${CLOUDINARY_IMG} https:`,
+  // Images des articles
+  "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  // Envoi direct des images du dashboard vers Cloudinary
-  "connect-src 'self' ws: wss: https://api.cloudinary.com",
+  "connect-src 'self' ws: wss:",
   // Vidéos YouTube intégrées aux articles
   `frame-src ${YOUTUBE}`,
   "media-src 'self'",
@@ -25,10 +23,8 @@ const cspHeader = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  images: {
-    // Images envoyées depuis le dashboard (Cloudinary)
-    remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
-  },
+  // Articles lus sur le disque, y compris par les images de partage générées à la demande
+  outputFileTracingIncludes: { "/blog/**": ["./content/posts/**"] },
   async headers() {
     return [
       {
@@ -38,13 +34,6 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-        ],
-      },
-      {
-        source: "/admin/:path*",
-        headers: [
-          { key: "X-Robots-Tag", value: "noindex, nofollow" },
-          { key: "Cache-Control", value: "private, no-store" },
         ],
       },
     ];

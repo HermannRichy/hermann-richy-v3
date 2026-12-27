@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
+import { SITE_URL as APP_URL } from "@/config/site";
 import "./globals.css";
 
-const blackSansa = localFont({
-    src: "./fonts/BlackSansaFree-Regular.otf",
-    variable: "--font-black-sansa",
+// Police des titres : ROBINCO, la même que dans l'app Moly.
+const robinco = localFont({
+    src: "./fonts/Robinco.otf",
+    variable: "--font-robinco",
     display: "swap",
 });
 
@@ -33,8 +35,6 @@ const notoSansJP = localFont({
     display: "swap",
 });
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://hermannrichy.site";
-
 export const metadata: Metadata = {
     metadataBase: new URL(APP_URL),
 
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
         template: "%s - Hermann Richy",
     },
     description:
-        "Développeur fullstack basé à Cotonou, Bénin. Interfaces React/Next.js pixel perfect, animations GSAP, backends Node.js/Go/Python et IA agentique au cœur de chaque projet.",
+        "Développeur fullstack à dominante front-end, lead dev chez Digital Innovation (Cotonou, Bénin). Next.js, React, React Native / Expo, GSAP, Node.js, PostgreSQL, paiements (FeexPay, GeniusPay, Stripe), SEO et développement agentique avec l'IA.",
     keywords: [
         "développeur fullstack",
         "frontend",
@@ -52,6 +52,14 @@ export const metadata: Metadata = {
         "GSAP",
         "TypeScript",
         "Node.js",
+        "PostgreSQL",
+        "React Native",
+        "Expo",
+        "UI/UX",
+        "WordPress sur mesure",
+        "SEO",
+        "intégration LLM",
+        "lead dev",
         "Cotonou",
         "Bénin",
         "Hermann Richy",
@@ -74,7 +82,7 @@ export const metadata: Metadata = {
         siteName: "Hermann Richy",
         title: "Hermann Richy - Développeur Fullstack & Frontend Master",
         description:
-            "Interfaces React/Next.js pixel perfect, animations GSAP, backends multi-stack et IA agentique. Basé à Cotonou, Bénin.",
+            "Lead dev front-end chez Digital Innovation : interfaces React/Next.js pixel perfect, backends Node.js/PostgreSQL, SEO et IA agentique. Basé à Cotonou, Bénin.",
     },
 
     twitter: {
@@ -105,7 +113,7 @@ export default function RootLayout({
     return (
         <html
             lang="fr"
-            className={`${blackSansa.variable} ${satoshi.variable} ${jetbrainsMono.variable} ${notoSansJP.variable}`}
+            className={`${robinco.variable} ${satoshi.variable} ${jetbrainsMono.variable} ${notoSansJP.variable}`}
         >
             <body className="min-h-full">{children}</body>
         </html>

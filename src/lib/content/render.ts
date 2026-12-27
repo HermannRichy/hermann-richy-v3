@@ -1,5 +1,4 @@
 import rehypeHighlight from "rehype-highlight";
-import rehypeParse from "rehype-parse";
 import rehypeSanitize, { defaultSchema, type Options as SanitizeSchema } from "rehype-sanitize";
 import rehypeSlug from "rehype-slug";
 import rehypeStringify from "rehype-stringify";
@@ -13,7 +12,7 @@ const ALIGN = /^text-align:\s*(left|center|right|justify);?$/;
 const YOUTUBE = /^https:\/\/(www\.)?youtube(-nocookie)?\.com\/embed\/[\w-]{6,20}(\?[\w=&;%-]*)?$/;
 
 /**
- * Liste blanche du contenu des articles (éditeur Tiptap ou Markdown) :
+ * Liste blanche du contenu des articles (Markdown) :
  * pas de script, pas de style libre, iframes limitées à YouTube.
  */
 const schema: SanitizeSchema = {
@@ -58,18 +57,6 @@ function dropEmptyIframes() {
     };
 }
 
-/** HTML venant de l'éditeur → HTML sûr à stocker. */
-export async function sanitizeHtml(html: string) {
-    const file = await unified().use(rehypeParse, { fragment: true }).use(rehypeSanitize, schema).use(dropEmptyIframes).use(rehypeStringify).process(html);
-    return String(file);
-}
-
-/** Markdown (anciens articles) → HTML pour l'éditeur. */
-export async function markdownToHtml(md: string) {
-    const file = await unified().use(remarkParse).use(remarkGfm).use(remarkRehype).use(rehypeSanitize, schema).use(rehypeStringify).process(md);
-    return String(file);
-}
-
 /** Liens externes : nouvel onglet ; images : chargement différé ; tableaux : défilement horizontal. */
 function enhance() {
     return (tree: unknown) => {
@@ -101,14 +88,7 @@ function enhance() {
 
 const publicPlugins: PluggableList = [[rehypeSanitize, schema], dropEmptyIframes, rehypeSlug, [rehypeHighlight, { detect: true }], enhance, rehypeStringify];
 
-/** Contenu d'article → HTML public : nettoyage, ancres de titres, coloration du code. */
-export async function renderPost(content: string, format: string) {
-    if (format === "markdown") return String(await unified().use(remarkParse).use(remarkGfm).use(remarkRehype).use(publicPlugins).process(content));
-    return String(await unified().use(rehypeParse, { fragment: true }).use(publicPlugins).process(content));
-}
-
-/** Texte brut d'un contenu HTML ou Markdown (temps de lecture, extraits). */
-export function plainText(content: string, format: string) {
-    const noCode = content.replace(/```[\s\S]*?```/g, " ").replace(/<pre[\s\S]*?<\/pre>/g, " ");
-    return (format === "markdown" ? noCode.replace(/[#>*_`~[\]()!-]/g, " ") : noCode.replace(/<[^>]+>/g, " ")).replace(/&\w+;/g, " ").replace(/\s+/g, " ").trim();
+/** Markdown d'un article → HTML public : nettoyage, ancres de titres, coloration du code. */
+export async function renderPost(markdown: string) {
+    return String(await unified().use(remarkParse).use(remarkGfm).use(remarkRehype).use(publicPlugins).process(markdown));
 }

@@ -3,8 +3,6 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/config/site";
 import { getAllTags, getPublishedPosts, tagSlug } from "@/lib/content/posts";
 
-export const revalidate = 3600;
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const [posts, tags] = await Promise.all([getPublishedPosts(), getAllTags()]);
     return [

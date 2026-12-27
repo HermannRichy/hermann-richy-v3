@@ -3,8 +3,6 @@ import type { Metadata } from "next";
 import BlogShell from "@/components/blog/BlogShell";
 import { getAllTags, getPublishedPosts } from "@/lib/content/posts";
 
-export const revalidate = 300;
-
 export const metadata: Metadata = {
     title: "Blog",
     description:
@@ -22,7 +20,7 @@ export default async function BlogPage() {
     const [posts, tags] = await Promise.all([getPublishedPosts(), getAllTags()]);
     return (
         <BlogShell
-            eyebrow="✦ Journal"
+            eyebrow="Journal"
             title="Blog"
             intro={<>Pensées sur le code, l&apos;IA, les interfaces et l&apos;artisanat du web.</>}
             posts={posts}

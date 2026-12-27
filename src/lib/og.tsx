@@ -6,7 +6,7 @@ import { SITE_HOST } from "@/config/site";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-const display = readFile(join(process.cwd(), "src", "app", "fonts", "BlackSansaFree-Regular.otf"));
+const display = readFile(join(process.cwd(), "src", "app", "fonts", "Robinco.otf"));
 // Texte courant et caractères absents de la police d'affichage (accents) : aucune police téléchargée au rendu.
 const sans = readFile(join(process.cwd(), "src", "app", "fonts", "Geist-Regular.ttf"));
 

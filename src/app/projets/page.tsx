@@ -1,73 +1,52 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
+import Motion from "@/components/motion/Motion";
 import FooterSection from "@/components/sections/FooterSection";
-import { ProjectCard } from "@/components/sections/ProjectsSection";
-import { getProjects } from "@/lib/content/projects";
-
-export const revalidate = 300;
+import { ProjectCard } from "@/components/sections/ProjectCard";
+import { projects as allProjects } from "@/data/projects";
 
 export const metadata: Metadata = {
     title: "Projets",
     description:
-        "Toutes mes réalisations : plateformes, SaaS, outils et sites vitrines livrés pour des clients au Bénin et en Afrique.",
+        "Toutes mes réalisations : plateformes web, apps mobiles, SaaS et sites vitrines, pour des clients et pour mes propres produits.",
     alternates: { canonical: "/projets" },
     openGraph: {
         title: "Projets - Hermann Richy",
         description:
-            "Toutes mes réalisations : plateformes, SaaS, outils et sites vitrines livrés pour des clients au Bénin et en Afrique.",
+            "Toutes mes réalisations : plateformes web, apps mobiles, SaaS et sites vitrines, pour des clients et pour mes propres produits.",
     },
     twitter: {
         card: "summary_large_image",
     },
 };
 
-const StarPath =
-    "M50 0 C54 32 68 46 100 50 C68 54 54 68 50 100 C46 68 32 54 0 50 C32 46 46 32 50 0 Z";
-
-export default async function ProjetsPage() {
-    const projects = await getProjects();
+export default function ProjetsPage() {
+    const projects = allProjects;
     return (
-        <main className="bg-cream text-dark font-sans antialiased w-full min-h-screen">
+        <>
             <Nav />
+            <Motion>
+                <main className="bg-cream text-dark font-sans antialiased w-full min-h-screen">
 
-            {/* Header */}
-            <section className="relative overflow-hidden px-4 sm:px-8 lg:px-14 pt-36 pb-16 lg:pt-48 lg:pb-20">
-                <svg
-                    width="180"
-                    height="180"
-                    viewBox="0 0 100 100"
-                    aria-hidden="true"
-                    className="absolute top-24 right-8 lg:right-14 opacity-10"
-                >
-                    <path d={StarPath} fill="#1E45FB" />
-                </svg>
+                    <section className="px-5 sm:px-8 lg:px-14 pt-36 pb-28 lg:pt-48 lg:pb-40">
+                        <div className="max-w-330 mx-auto">
+                            <h1 data-reveal-title className="title title--page">
+                                Tous mes projets
+                            </h1>
+                            <p className="mt-6 mb-0 text-lg sm:text-xl leading-normal text-muted max-w-140">
+                                Plateformes web, apps mobiles, SaaS et sites vitrines, livrés pour des clients et pour mes propres produits.
+                            </p>
+                            <div className="mt-14 lg:mt-20 grid md:grid-cols-2 gap-x-8 lg:gap-x-12 gap-y-12 lg:gap-y-16">
+                                {projects.map((proj) => (
+                                    <ProjectCard key={proj.id} proj={proj} />
+                                ))}
+                            </div>
+                        </div>
+                    </section>
 
-                <div className="max-w-310 mx-auto">
-                    <h1 className="font-display text-[clamp(3rem,10vw,6.5rem)] uppercase leading-[0.9] m-0">
-                        Tous mes projets
-                    </h1>
-                    <p className="text-muted text-sm sm:text-base mt-6 max-w-lg">
-                        Plateformes, SaaS, outils et sites vitrines, livrés
-                        pour des clients et mes propres initiatives, au Bénin et
-                        en Afrique.
-                    </p>
-                </div>
-            </section>
-
-            {/* Grid */}
-            <section className="px-4 sm:px-8 lg:px-14 pb-28 lg:pb-36">
-                <div className="max-w-310 mx-auto grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                    {projects.map((proj) => (
-                        <ProjectCard
-                            key={proj.id}
-                            proj={proj}
-                            className="w-full"
-                        />
-                    ))}
-                </div>
-            </section>
-
-            <FooterSection />
-        </main>
+                    <FooterSection />
+                </main>
+            </Motion>
+        </>
     );
 }

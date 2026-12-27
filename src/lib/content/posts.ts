@@ -1,5 +1,13 @@
-import type { Prisma } from "@/generated/prisma/client";
-import { db, hasDatabase } from "@/lib/server/db";
+import { readdir, readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { cache } from "react";
+
+import { readingMinutes } from "./text";
+
+/** Articles du blog : un fichier .json (métadonnées) et un .md (contenu) par article dans content/posts. */
+const DIR = join(process.cwd(), "content", "posts");
+
+type Meta = { title: string; excerpt: string; tags: string[]; publishedAt: string; updatedAt?: string; coverUrl?: string; seoTitle?: string; seoDescription?: string; draft?: boolean };
 
 export type PostSummary = {
     slug: string;
@@ -11,49 +19,55 @@ export type PostSummary = {
     readingMinutes: number;
 };
 
-export type PostFull = PostSummary & { content: string; format: string; seoTitle: string | null; seoDescription: string | null; updatedAt: Date };
+export type PostFull = PostSummary & { content: string; seoTitle: string | null; seoDescription: string | null; updatedAt: Date };
 
-/** Articles visibles : publiés, date de publication atteinte (les dates futures = programmés). */
-const visible = (): Prisma.PostWhereInput => ({ status: "published", publishedAt: { lte: new Date() } });
-
-const summary = { slug: true, title: true, excerpt: true, tags: true, coverUrl: true, publishedAt: true, readingMinutes: true } as const;
+/** Tous les articles, du plus récent au plus ancien. Un brouillon ("draft": true) n'est pas affiché. */
+const readPosts = cache(async (): Promise<PostFull[]> => {
+    const slugs = (await readdir(DIR)).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5));
+    const posts = await Promise.all(
+        slugs.map(async (slug) => {
+            const [json, content] = await Promise.all([readFile(join(DIR, `${slug}.json`), "utf8"), readFile(join(DIR, `${slug}.md`), "utf8")]);
+            const meta = JSON.parse(json) as Meta;
+            if (meta.draft) return null;
+            const publishedAt = new Date(meta.publishedAt);
+            return {
+                slug,
+                title: meta.title,
+                excerpt: meta.excerpt,
+                tags: meta.tags,
+                coverUrl: meta.coverUrl ?? null,
+                publishedAt,
+                updatedAt: meta.updatedAt ? new Date(meta.updatedAt) : publishedAt,
+                readingMinutes: readingMinutes(content),
+                content,
+                seoTitle: meta.seoTitle ?? null,
+                seoDescription: meta.seoDescription ?? null,
+            };
+        }),
+    );
+    return posts.filter((p) => p !== null).sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime());
+});
 
 export async function getPublishedPosts(tag?: string): Promise<PostSummary[]> {
-    if (!hasDatabase()) return [];
-    try {
-        const rows = await db.post.findMany({
-            where: { ...visible(), ...(tag ? { tags: { has: tag } } : {}) },
-            orderBy: { publishedAt: "desc" },
-            select: summary,
-        });
-        return rows.map((r) => ({ ...r, publishedAt: r.publishedAt! }));
-    } catch (e) {
-        console.error("[blog] lecture impossible", (e as Error).message);
-        return [];
-    }
+    const posts = await readPosts();
+    return tag ? posts.filter((p) => p.tags.includes(tag)) : posts;
 }
 
 export async function getPost(slug: string): Promise<PostFull | null> {
-    if (!hasDatabase()) return null;
-    const row = await db.post.findFirst({ where: { slug, ...visible() } });
-    if (!row) return null;
-    return { ...row, publishedAt: row.publishedAt! };
+    return (await readPosts()).find((p) => p.slug === slug) ?? null;
 }
 
 /** Article précédent et suivant (ordre chronologique). */
-export async function getNeighbours(publishedAt: Date) {
-    const [prev, next] = await Promise.all([
-        db.post.findFirst({ where: { ...visible(), publishedAt: { lt: publishedAt } }, orderBy: { publishedAt: "desc" }, select: { slug: true, title: true } }),
-        db.post.findFirst({ where: { status: "published", publishedAt: { gt: publishedAt, lte: new Date() } }, orderBy: { publishedAt: "asc" }, select: { slug: true, title: true } }),
-    ]);
-    return { prev, next };
+export async function getNeighbours(slug: string) {
+    const posts = await readPosts();
+    const i = posts.findIndex((p) => p.slug === slug);
+    return { prev: posts[i + 1] ?? null, next: posts[i - 1] ?? null };
 }
 
 export async function getAllTags(): Promise<{ tag: string; count: number }[]> {
-    const posts = await getPublishedPosts();
     const map = new Map<string, number>();
-    for (const p of posts) for (const t of p.tags) map.set(t, (map.get(t) ?? 0) + 1);
+    for (const p of await readPosts()) for (const t of p.tags) map.set(t, (map.get(t) ?? 0) + 1);
     return [...map.entries()].map(([tag, count]) => ({ tag, count })).sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, "fr"));
 }
 
-export { fmtLongDate, fmtPostDate, readingMinutes, slugify, tagSlug } from "./text";
+export { fmtLongDate, fmtPostDate, tagSlug } from "./text";

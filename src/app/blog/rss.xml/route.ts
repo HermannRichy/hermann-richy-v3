@@ -1,7 +1,7 @@
 import { SITE_URL } from "@/config/site";
 import { getPublishedPosts } from "@/lib/content/posts";
 
-export const revalidate = 600;
+export const dynamic = "force-static";
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]!);
 

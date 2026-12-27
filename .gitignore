@@ -44,5 +44,3 @@ next-env.d.ts
 # design-files
 /design-files
 
-# prisma
-/src/generated
